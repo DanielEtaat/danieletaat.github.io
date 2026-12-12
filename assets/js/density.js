@@ -2,6 +2,9 @@
 // form new ridges as they change position, height and spread.
 (() => {
   const frame = document.querySelector('.art');
+  // With missing or stale CSS, an in-flow canvas would size its own parent.
+  // Leave the decoration out until the page can position it behind the bio.
+  if (!frame || getComputedStyle(frame).position !== 'absolute') return;
   const root = document.documentElement;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let canvas = document.createElement('canvas');
@@ -151,11 +154,11 @@
     let cols, rows;
     return {
       setup(w,h,scale,palette) {
-        cols = Math.round(Math.min(w,2400)*1.14*.31);
+        cols = Math.round(w*1.14*.31);
         rows = Math.round(h*.36);
         gl.viewport(0,0,canvas.width,canvas.height);
         gl.uniform2f(uniform('viewport'),canvas.width,canvas.height);
-        gl.uniform1f(uniform('scale'),scale*Math.sqrt(w/Math.min(w,2400)));
+        gl.uniform1f(uniform('scale'),scale);
         gl.uniform3fv(uniform('palette'),palette.flatMap(hex =>
           hex.slice(1).match(/../g).map(pair => parseInt(pair,16)/255)));
       },
@@ -212,7 +215,7 @@
 
   let scene, visible = false, request, previous, elapsed = 0;
   function tick(now) {
-    if (now-previous >= 1000/60 - 1) {
+    if (now-previous >= 1000/30 - 1) {
       elapsed += Math.min(50,now-previous)/1000;
       previous = now;
       scene.draw(elapsed);
@@ -223,9 +226,19 @@
   function update() {
     cancelAnimationFrame(request);
     if (root.dataset.design !== 'density' || !visible || document.hidden) return;
+    const width = frame.clientWidth, height = frame.clientHeight;
+    if (width < 4 || height < 4 || getComputedStyle(frame).position !== 'absolute') return;
+
+    // Bound both the point count and the pixel buffer, even on very large displays.
+    const fit = Math.min(1, 2048/width, 1200/height, Math.sqrt(1000000/(width*height)));
+    const w = Math.floor(width*fit), h = Math.floor(height*fit);
+    const scale = Math.min(2, (window.devicePixelRatio || 1)/fit);
+    const pixelWidth = Math.round(w*scale), pixelHeight = Math.round(h*scale);
     if (scene === undefined) {
-      const gl = canvas.getContext('webgl2',{antialias:false,powerPreference:'low-power'});
       try {
+        const gl = canvas.getContext('webgl2',{
+          antialias:false, powerPreference:'low-power', failIfMajorPerformanceCaveat:true
+        });
         scene = gl && renderer(gl);
       } catch (error) {
         console.warn(error);
@@ -235,11 +248,9 @@
         scene = null;
       }
     }
-    const w = frame.clientWidth, h = frame.clientHeight;
-    const scale = Math.min(2, window.devicePixelRatio || 1);
     const palette = colors[root.dataset.theme] || colors.light;
-    if (canvas.width !== w*scale) canvas.width = w*scale;
-    if (canvas.height !== h*scale) canvas.height = h*scale;
+    if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+    if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
     if (!scene) return still(w,h,scale,palette);
     scene.setup(w,h,scale,palette);
     scene.draw(elapsed);

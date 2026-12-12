@@ -230,6 +230,8 @@ body { overflow-x:clip }
 }
 [data-design="density"] .art canvas {
   display:block;
+  position:absolute;
+  inset:0;
   width:100%;
   height:100%;
   opacity:.76;
