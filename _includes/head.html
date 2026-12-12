@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="{{ page.theme_color | default: '#ffffff' }}">
+<meta name="theme-color" content="{{ page.theme_color | default: '#0c1223' }}">
 <script>
   document.documentElement.classList.add('js');
   {% if jekyll.environment == 'development' %}
@@ -12,8 +12,9 @@
   {% endif %}
   try {
     var savedTheme = localStorage.getItem('daniel-theme');
-    var preferredTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.dataset.theme = savedTheme || document.documentElement.dataset.theme || preferredTheme;
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.dataset.theme = savedTheme;
+    }
   } catch (error) {}
 </script>
 {% assign meta_description = page.description | default: site.description %}

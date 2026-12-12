@@ -1,6 +1,6 @@
 <!doctype html>
 {% assign asset_version = site.time | date: '%s' %}
-<html data-design="density" lang="{{ site.lang | default: 'en' }}">
+<html data-design="density" data-theme="dark" lang="{{ site.lang | default: 'en' }}">
   <head>{% include head.html %}</head>
   <body class="layout-{{ page.layout | default: 'default' }}{% if page.url == '/' %} is-home{% endif %}">
     <a class="skip-link" href="#main-content">Skip to content</a>

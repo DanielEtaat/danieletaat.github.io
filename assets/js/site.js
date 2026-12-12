@@ -15,21 +15,17 @@
   if (themeButton) {
     var themeTransitionTimer;
     var themeColor = document.querySelector('meta[name="theme-color"]');
-    var syncThemeColor = function () {
+    var syncTheme = function () {
+      var dark = document.documentElement.dataset.theme === 'dark';
+      themeButton.setAttribute('aria-pressed', String(dark));
+      themeButton.setAttribute('aria-label', dark ? 'Use light theme' : 'Use dark theme');
       if (!themeColor) return;
       var background = window.getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
       if (background) themeColor.setAttribute('content', background);
     };
-    var storedTheme = null;
-    try { storedTheme = localStorage.getItem('daniel-theme'); } catch (error) {}
-    if (storedTheme) document.documentElement.dataset.theme = storedTheme;
-    var initialTheme = document.documentElement.dataset.theme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    themeButton.setAttribute('aria-pressed', String(initialTheme === 'dark'));
-    themeButton.setAttribute('aria-label', 'Use ' + (initialTheme === 'light' ? 'dark' : 'light') + ' theme');
-    syncThemeColor();
+    syncTheme();
     themeButton.addEventListener('click', function () {
-      var current = document.documentElement.dataset.theme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      var next = current === 'light' ? 'dark' : 'light';
+      var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
       window.clearTimeout(themeTransitionTimer);
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.documentElement.classList.add('theme-changing');
@@ -39,9 +35,7 @@
       }
       document.documentElement.dataset.theme = next;
       try { localStorage.setItem('daniel-theme', next); } catch (error) {}
-      themeButton.setAttribute('aria-label', 'Use ' + (next === 'light' ? 'dark' : 'light') + ' theme');
-      themeButton.setAttribute('aria-pressed', String(next === 'dark'));
-      syncThemeColor();
+      syncTheme();
     });
   }
 
