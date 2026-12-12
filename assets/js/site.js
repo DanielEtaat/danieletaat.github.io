@@ -13,7 +13,6 @@
 
   var themeButton = document.querySelector('[data-theme-toggle]');
   if (themeButton) {
-    var themeTransitionTimer;
     var themeColor = document.querySelector('meta[name="theme-color"]');
     var syncTheme = function () {
       var dark = document.documentElement.dataset.theme === 'dark';
@@ -26,13 +25,6 @@
     syncTheme();
     themeButton.addEventListener('click', function () {
       var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-      window.clearTimeout(themeTransitionTimer);
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.documentElement.classList.add('theme-changing');
-        themeTransitionTimer = window.setTimeout(function () {
-          document.documentElement.classList.remove('theme-changing');
-        }, 450);
-      }
       document.documentElement.dataset.theme = next;
       try { localStorage.setItem('daniel-theme', next); } catch (error) {}
       syncTheme();

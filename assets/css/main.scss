@@ -2,6 +2,9 @@
 ---
 :root {
   color-scheme: light;
+  background-color:var(--bg);
+  color:var(--body);
+  --content-width:calc(100% - 96px);
   --bg: #fbfaf6;
   --ink: #22231f;
   --body: #42423e;
@@ -23,12 +26,13 @@
   --link: #ff986f;
 }
 * { box-sizing:border-box }
-body { width:calc(100% - 96px); max-width:940px; margin:auto; background:var(--bg); color:var(--body); font:16px/1.7 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif; -webkit-font-smoothing:antialiased }
+body { margin:0; overflow-x:clip; font:16px/1.7 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif; -webkit-font-smoothing:antialiased }
+.masthead,#main-content,.colophon { width:var(--content-width); max-width:940px; margin-inline:auto }
 h1,h2,h3,p,figure { margin:0 }
 h1,h2,h3,.home-link { font:normal 32px/1.13 var(--serif); letter-spacing:-.035em; color:var(--ink) }
 h1 { font-size:clamp(44px,5vw,64px) }
 h3 { font-size:25px; letter-spacing:-.02em }
-a { color:var(--link); text-underline-offset:4px; text-decoration-thickness:1px; text-decoration-color:transparent; transition:color .18s,text-decoration-color .18s }
+a { color:var(--link); text-underline-offset:4px; text-decoration-thickness:1px; text-decoration-color:transparent }
 a:hover { text-decoration-color:currentColor }
 h2 a,h3 a,nav a,.note,.colophon a { color:inherit }
 h2 a:hover,h3 a:hover,nav a:hover,.note:hover,.colophon a:hover { color:var(--link); text-decoration:none }
@@ -47,7 +51,10 @@ h2 a:hover,h3 a:hover,nav a:hover,.note:hover,.colophon a:hover { color:var(--li
 .theme-toggle:hover,h1 span,.profiles span { color:var(--link) }
 .sun,[data-theme="dark"] .moon { display:none }
 [data-theme="dark"] .sun { display:block }
-.theme-changing body { transition:background-color .3s,color .3s }
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  :root { transition:background-color .3s,color .3s }
+  a { transition:color .18s,text-decoration-color .18s }
+}
 .intro { display:grid; grid-template-columns:62% minmax(0,1fr); column-gap:6%; padding:57px 0 68px }
 .intro h1 { font-size:clamp(60px,6.5vw,84px); line-height:1; letter-spacing:-.055em; margin:0 0 25px -3px }
 .bio { font-size:17px; line-height:1.67 }
@@ -113,13 +120,13 @@ dd { margin:0 }
 .prose .bbox > :last-child { margin-bottom: 0; }
 .prose { font-size:20px; line-height:1.65; max-width:none; overflow-wrap:anywhere }
 @media(max-width:980px) {
-  body { width:86% }
+  :root { --content-width:86% }
   .intro { grid-template-columns:64% minmax(0,1fr); column-gap:4% }
   .bio { font-size:16px }
   .shelf { grid-template-columns:23% 1fr }
 }
 @media(max-width:760px) {
-  body { width:calc(100% - 48px) }
+  :root { --content-width:calc(100% - 48px) }
   .masthead { padding:20px 0; gap:16px }
   .masthead nav { justify-content:space-between; flex:1 }
   body:not(.is-home) .masthead { display:grid; grid-template-columns:1fr auto; row-gap:10px }
@@ -140,7 +147,7 @@ dd { margin:0 }
   .colophon { display:grid }
 }
 @media(max-width:440px) {
-  body { width:calc(100% - 40px) }
+  :root { --content-width:calc(100% - 40px) }
   .masthead,.masthead nav { gap:3.1vw }
   .masthead nav { font-size:14px }
   .theme-toggle { padding:5px; margin-right:-5px }
@@ -161,7 +168,6 @@ dd { margin:0 }
   pointer-events:none;
   z-index:-1;
 }
-body { overflow-x:clip }
 [data-design="campus"] .intro { padding-bottom:130px }
 [data-design="campus"] .art {
   -webkit-mask-image:linear-gradient(transparent,black 27%,black 92%,transparent);
