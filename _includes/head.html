@@ -3,6 +3,13 @@
 <meta name="theme-color" content="{{ page.theme_color | default: '#ffffff' }}">
 <script>
   document.documentElement.classList.add('js');
+  {% if jekyll.environment == 'development' %}
+  const design = new URLSearchParams(location.search).get('design');
+  if (['campus','density','notebook','rally'].includes(design)) {
+    document.documentElement.dataset.design = design;
+    document.documentElement.classList.add('comparing');
+  }
+  {% endif %}
   try {
     var savedTheme = localStorage.getItem('daniel-theme');
     var preferredTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
@@ -27,7 +34,6 @@
 <link rel="manifest" href="{{ '/images/manifest.json' | relative_url }}">
 <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
-<link rel="stylesheet" href="{{ '/assets/css/variant.css' | relative_url }}">
 <script type="application/ld+json">
 {% if is_article %}{"@context":"https://schema.org","@type":"{% if page.layout == 'post' %}BlogPosting{% else %}ScholarlyArticle{% endif %}","headline":{{ page.title | jsonify }},"description":{{ meta_description | strip_html | normalize_whitespace | jsonify }},"datePublished":"{{ page.date | date_to_xmlschema }}","author":{"@type":"Person","name":"Daniel Etaat","url":"{{ '/' | absolute_url }}"},"url":"{{ page.url | absolute_url }}"}{% else %}{"@context":"https://schema.org","@type":"Person","name":"Daniel Etaat","url":"https://danieletaat.github.io","affiliation":{"@type":"CollegeOrUniversity","name":"Columbia University"},"sameAs":["https://github.com/DanielEtaat","https://scholar.google.com/citations?user=S-o9TCwAAAAJ&hl=en"]}{% endif %}
 </script>

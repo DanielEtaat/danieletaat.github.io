@@ -1,0 +1,49 @@
+<button type="button" class="rally" aria-label="Play a table tennis rally" title="Play a rally">
+  <svg viewBox="-46 0 1692 300" aria-hidden="true">
+    <defs>
+      <pattern id="rubber" width="4" height="4" patternUnits="userSpaceOnUse">
+        <circle cx="2" cy="2" r=".95" fill="#ffefc6" opacity=".3"/>
+      </pattern>
+      <pattern id="mesh" width="6" height="6" patternUnits="userSpaceOnUse">
+        <path d="M0 0H6V6" fill="none" stroke="currentColor" stroke-width="1.75"/>
+      </pattern>
+      <g id="bat">
+        <path d="M-34 77Q-13 91-18 174q17 6 37-1Q13 97 34 77Z" fill="#c99665"/>
+        <path d="M-12 86l-5 83q11 5 30-1l-3-82" fill="#905633"/>
+        <path d="M-5 92l-4 79 7 1L1 92ZM7 92l-3 80 5-1 1-79" fill="#eec796"/>
+        <ellipse cx="-6" cy="3" rx="70" ry="87" fill="#213c40"/>
+        <ellipse cx="-3" cy="2" rx="70" ry="87" fill="#f3c38a"/>
+        <ellipse rx="70" ry="87" fill="currentColor"/>
+        <ellipse rx="70" ry="87" fill="url(#rubber)"/>
+        <path d="M-16 95l4-30q12 8 24 0l4 30Z" fill="#c99665"/>
+        <path d="M-9 87l1-10 15 1 2 8Z" fill="#774426"/>
+      </g>
+    </defs>
+    <!-- The court, seen from just above the sideline. -->
+    <path d="M155 278L317 197H1467L1417 278Z" fill="var(--table)"/>
+    <path d="M155 278L317 197H1467L1417 278ZM241 235H1443" stroke="var(--bg)" stroke-width="4" fill="none"/>
+    <path d="M155 278H1418v16H155ZM1418 278L1468 197V211L1418 294Z" fill="var(--edge)"/>
+    <path d="M155 282H1418L1468 201" stroke="var(--table)" stroke-width="2" fill="none"/>
+    <path d="M779 276L897 197H945L839 276Z" fill="var(--edge)" opacity=".24"/>
+    <path d="M776 285L896 193V138L776 227Z" fill="url(#mesh)"/>
+    <path d="M776 227L896 138" stroke="currentColor" stroke-width="4"/>
+    <path d="M775 225v67M897 136v62" stroke="currentColor" stroke-width="8"/>
+    <use href="#bat" transform="translate(104 100) rotate(47) scale(.8 .92)" color="#d85e42"/>
+    <use href="#bat" transform="translate(1498 102) rotate(-42) scale(-.83 .99)" color="var(--rubber)"/>
+    <path d="M180 101Q605 -142 1030 224Q1225 73 1420 107" fill="none" stroke="var(--trail)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 37" opacity=".4"/>
+    <ellipse cx="1030" cy="238" rx="18" ry="4" fill="var(--edge)" opacity=".55"/>
+    <g fill="var(--ball)" stroke="var(--bg)" stroke-width="1.5">
+      <circle r="12" cx="180" cy="101"/>
+      <animateMotion begin="indefinite" dur="2s" calcMode="linear" path="M0 0Q425 -243 850 123Q1045 -28 1240 6Q828 -215 374 122Q188 -6 0 0" keyTimes="0;.34;.5;.85;1"/>
+    </g>
+  </svg>
+</button>
+<script>
+  document.querySelector('.rally').addEventListener('click', function () {
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      this.querySelector('animateMotion').beginElement();
+    } else {
+      this.classList.toggle('returned');
+    }
+  });
+</script>

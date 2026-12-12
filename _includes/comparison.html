@@ -1,0 +1,68 @@
+<!-- Local design review. Only enabled with a ?design=… link on jekyll serve. -->
+<aside id="designs" hidden aria-label="Compare homepage designs">
+  <button type="button" value="campus">Campus</button>
+  <button type="button" value="density">Density</button>
+  <button type="button" value="notebook">Notebook</button>
+  <button type="button" value="rally">Rally</button>
+  <button type="button" title="Hide or show designs (H)" aria-label="Hide designs" id="fold">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>
+  </button>
+</aside>
+<style>
+  #designs:not([hidden]) {
+    display:flex; position:fixed; z-index:10; left:50%; bottom:max(16px,env(safe-area-inset-bottom));
+    transform:translateX(-50%); background:var(--bg); padding:5px; border-radius:30px;
+    border:1px solid var(--line); box-shadow:0 3px 20px #1112;
+  }
+  .comparing .colophon { padding-bottom:96px }
+  #designs button {
+    color:var(--body); border:none; cursor:pointer; background:none; padding:0 clamp(7px,2vw,15px);
+    border-radius:24px; font:500 clamp(11px,3.25vw,14px)/34px -apple-system,Arial,sans-serif;
+  }
+  #designs button:not([aria-pressed="true"]):hover { color:var(--link) }
+  #designs [aria-pressed="true"] { color:var(--bg); background:var(--ink) }
+  #designs #fold { display:grid; align-items:center; padding:0 8px; height:34px }
+  #designs.folded { left:auto; right:16px; transform:none }
+  #designs.folded button[value] { display:none }
+  #designs.folded svg { transform:rotate(180deg) }
+  @media print { #designs:not([hidden]) { display:none } }
+</style>
+<script>
+(() => {
+  const root = document.documentElement;
+  if (!root.classList.contains('comparing')) return;
+  const panel = document.querySelector('#designs');
+  const buttons = [...panel.querySelectorAll('[value]')];
+  const fold = panel.querySelector('#fold');
+  const url = new URL(location.href);
+
+  function select(name) {
+    root.dataset.design = name;
+    url.searchParams.set('design',name);
+    url.hash = location.hash;
+    history.replaceState(null, '', url);
+    buttons.forEach(button => button.setAttribute('aria-pressed', button.value === name));
+    // Keep the selected mockup when browsing to an article and back.
+    document.querySelectorAll('.masthead a, .sketch, .shelf a, .page-shell a, .article-shell a').forEach(link => {
+      const dest = new URL(link.href);
+      if (dest.origin !== location.origin || !dest.pathname.endsWith('/') || link.getAttribute('href').startsWith('#')) return;
+      dest.searchParams.set('design',name);
+      link.href = dest;
+    });
+  }
+  function toggle() {
+    const closed = panel.classList.toggle('folded');
+    fold.setAttribute('aria-label',closed ? 'Show designs' : 'Hide designs');
+  }
+  panel.hidden = false;
+  select(root.dataset.design);
+  buttons.forEach(button => button.onclick = () => select(button.value));
+  fold.onclick = toggle;
+  document.addEventListener('keydown', event => {
+    if (event.metaKey || event.ctrlKey || event.altKey || event.target.isContentEditable ||
+        event.target.matches('input, textarea, select')) return;
+    if (event.key === 'h' || event.key === 'H') toggle();
+    else if (/^[1-4]$/.test(event.key)) select(buttons[Number(event.key) - 1].value);
+  });
+})();
+</script>

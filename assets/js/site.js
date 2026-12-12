@@ -1,33 +1,4 @@
 (function () {
-  var menuButton = document.querySelector('[data-menu-toggle]');
-  var menu = document.querySelector('[data-menu]');
-
-  if (menuButton && menu) {
-    var compactMenu = window.matchMedia('(max-width: 820px)');
-    var setMenuOpen = function (open) {
-      menuButton.setAttribute('aria-expanded', String(open));
-      menu.toggleAttribute('data-open', open);
-      menu.inert = compactMenu.matches && !open;
-    };
-    setMenuOpen(false);
-    menuButton.addEventListener('click', function () {
-      var open = menuButton.getAttribute('aria-expanded') === 'true';
-      setMenuOpen(!open);
-    });
-    menu.addEventListener('click', function (event) {
-      if (event.target.closest('a')) setMenuOpen(false);
-    });
-    compactMenu.addEventListener('change', function () {
-      setMenuOpen(false);
-    });
-    document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
-        setMenuOpen(false);
-        menuButton.focus();
-      }
-    });
-  }
-
   var progress = document.querySelector('[data-reading-progress]');
   if (progress) {
     var updateProgress = function () {

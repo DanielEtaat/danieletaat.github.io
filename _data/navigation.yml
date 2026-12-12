@@ -1,6 +1,6 @@
 - label: "About"
   short: "01"
-  url: "/#about"
+  url: "/"
 - label: "Research"
   short: "02"
   url: "/publications/"

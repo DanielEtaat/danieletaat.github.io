@@ -22,38 +22,51 @@ redirect_from:
   - /nmp.html
   - /terms/
 ---
-<article class="profile-home">
-  <header class="profile-lead">
-    <figure><img src="{{ '/images/profile.webp' | relative_url }}" width="700" height="700" alt="Portrait of Daniel Etaat"></figure>
-    <div class="profile-lead-copy">
-      <h1>Hello, I’m Daniel.</h1>
-      <p class="profile-role"><span>{{ site.data.profile.role }}</span><span class="profile-role-divider"> · </span><span>{{ site.data.profile.institution }}</span></p>
-      <p class="profile-intro">{{ site.data.profile.intro }}</p>
-      <nav class="profile-links" aria-label="Profile links">{% for link in site.data.profile.links limit:3 %}<a href="{{ link.url | escape }}">{{ link.label }} ↗</a>{% endfor %}</nav>
+<article id="about">
+  <div class="intro">
+    <div class="art" aria-hidden="true"></div>
+    <h1>{{ site.data.profile.name }}<span>.</span></h1>
+    <figure class="portrait">
+      <img src="{{ '/images/profile.webp' | relative_url }}" width="700" height="700" alt="Daniel Etaat">
+    </figure>
+    <div class="bio">
+      {% for paragraph in site.data.profile.bio %}<p>{{ paragraph }}</p>{% endfor %}
+      <nav class="profiles" aria-label="Contact and profiles">
+        <a href="mailto:{{ site.data.profile.email | replace: ' (at) ', '@' | replace: ' (dot) ', '.' }}"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1" y="3.5" width="18" height="13" rx="2"/><path d="m2 5 8 6 8-6"/></svg>Email</a>
+        {% for link in site.data.profile.links limit:3 %}<a href="{{ link.url | escape }}">{{ link.label }} <span aria-hidden="true">↗</span></a>{% endfor %}
+      </nav>
     </div>
-  </header>
-
-  <section class="profile-section profile-about" id="about" aria-labelledby="about-title">
-    <h2 id="about-title">About</h2>
-    <div>{% for paragraph in site.data.profile.bio %}<p>{{ paragraph }}</p>{% endfor %}</div>
-  </section>
-
-  <section class="profile-section" aria-labelledby="research-title">
-    <header class="profile-section-head"><h2 id="research-title">Research</h2><a href="{{ '/publications/' | relative_url }}">All research</a></header>
-    {% for publication in site.publications reversed limit:1 %}
-    <article class="profile-publication"><p class="profile-year">{{ publication.year }}</p><div><p class="plain-meta">{{ publication.venue }}</p><h3><a href="{{ publication.url | relative_url }}">{{ publication.title }}</a></h3><p>{{ publication.description }}</p><p class="plain-byline">{{ publication.authors }}</p></div><div class="profile-actions"><a href="{{ publication.url | relative_url }}">Details →</a><a href="{{ publication.link }}">Project ↗</a></div></article>
-    {% endfor %}
-  </section>
-
-  <div class="profile-pair">
-    <section class="profile-section" aria-labelledby="writing-title">
-      <header class="profile-section-head"><h2 id="writing-title">Writing</h2><a href="{{ '/year-archive/' | relative_url }}">All posts</a></header>
-      <ol class="profile-notes">{% for post in site.posts limit:2 %}<li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %Y' }}</time><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>{% endfor %}</ol>
-    </section>
-    <section class="profile-section" aria-labelledby="teaching-title">
-      {% assign resource = site.data.teaching.resources | first %}
-      <header class="profile-section-head"><h2 id="teaching-title">Teaching</h2><a href="{{ '/teaching/#record-title' | relative_url }}">Courses I’ve TA’d for</a></header>
-      <article class="profile-teaching"><p class="plain-meta">{{ resource.code }} · Open notes</p><h3>{{ resource.title }}</h3><p>{{ resource.description }}</p><a href="{{ resource.links[0].url | relative_url }}">Read the notes ↗</a></article>
-    </section>
+    {% if jekyll.environment == 'development' %}
+      {% include sketches.html %}
+      {% include rally.html %}
+    {% endif %}
   </div>
+
+  <section class="shelf">
+    <h2><a href="{{ '/publications/' | relative_url }}">Research</a></h2>
+    <div>
+      {% for paper in site.publications reversed limit:1 %}
+      <h3><a href="{{ paper.url | relative_url }}">{{ paper.title }}</a></h3>
+      <p>{{ paper.authors }}</p>
+      <div class="details"><em title="{{ paper.venue }}">{{ paper.venue | split: '(' | last | remove: ')' }} {{ paper.year }}</em><a href="{{ paper.link }}">Project page ↗</a></div>
+      {% endfor %}
+    </div>
+  </section>
+  <section class="shelf">
+    <h2><a href="{{ '/year-archive/' | relative_url }}">Writing</a></h2>
+    <div>
+      {% for post in site.posts limit:2 %}
+      <a class="note" href="{{ post.url | relative_url }}">{{ post.title }}<time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %Y' }}</time></a>
+      {% endfor %}
+    </div>
+  </section>
+  <section class="shelf">
+    <h2><a href="{{ '/teaching/' | relative_url }}">Teaching</a></h2>
+    <div>
+      {% assign resource = site.data.teaching.resources | first %}
+      <h3><a href="{{ resource.links[0].url | relative_url }}">{{ resource.title }} lecture notes ↗</a></h3>
+      <p>{{ resource.code }} · {{ resource.institution }}</p>
+      <a class="text-link" href="{{ '/teaching/#record-title' | relative_url }}">Teaching assistantships →</a>
+    </div>
+  </section>
 </article>
