@@ -1,11 +1,12 @@
 // Oblique view of a changing Gaussian mixture. The lobes overlap to
 // form new ridges as they change position, height and spread.
 (() => {
+  const root = document.documentElement;
+  if (root.dataset.design !== 'density' && !root.classList.contains('comparing')) return;
   const frame = document.querySelector('.art');
   // With missing or stale CSS, an in-flow canvas would size its own parent.
   // Leave the decoration out until the page can position it behind the bio.
   if (!frame || getComputedStyle(frame).position !== 'absolute') return;
-  const root = document.documentElement;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let canvas = document.createElement('canvas');
   frame.append(canvas);

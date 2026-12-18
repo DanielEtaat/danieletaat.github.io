@@ -1,6 +1,6 @@
 <!doctype html>
 {% assign asset_version = site.time | date: '%s' %}
-<html data-design="density" data-theme="dark" lang="{{ site.lang | default: 'en' }}">
+<html data-design="campus" data-theme="dark" lang="{{ site.lang | default: 'en' }}">
   <head>{% include head.html %}</head>
   <body class="layout-{{ page.layout | default: 'default' }}{% if page.url == '/' %} is-home{% endif %}">
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -8,9 +8,11 @@
     <main id="main-content">{{ content }}</main>
     {% include footer.html %}
     <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ asset_version }}" defer></script>
-    {% if page.url == '/' %}
-      <script src="{{ '/assets/js/density.js' | relative_url }}?v={{ asset_version }}" defer></script>
+    {% if jekyll.environment == 'development' %}
+      {% if page.url == '/' %}
+        <script src="{{ '/assets/js/density.js' | relative_url }}?v={{ asset_version }}" defer></script>
+      {% endif %}
+      {% include comparison.html %}
     {% endif %}
-    {% if jekyll.environment == 'development' %}{% include comparison.html %}{% endif %}
   </body>
 </html>
